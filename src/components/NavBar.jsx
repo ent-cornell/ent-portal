@@ -4,8 +4,8 @@ import "./NavBar.css";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const { pathname } = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
   const isHome = pathname === "/";
 
   const closeMenu = () => {
