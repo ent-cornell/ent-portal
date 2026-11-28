@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import "./NavBar.css";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -20,11 +23,31 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  useEffect(() => {
+    if (!isHome) {
+      return undefined;
+    }
+
+    const onScroll = () => {
+      const spotlight = document.querySelector(".fh-spot");
+      const exitProgress = spotlight
+        ? Number.parseFloat(spotlight.style.getPropertyValue("--x")) || 0
+        : 0;
+      setIsScrolled(exitProgress >= 0.99);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
   return (
-    <nav className="navbar">
+    <nav
+      className={`navbar${isHome ? " navbar-home" : ""}${isHome && isScrolled ? " navbar-home-scrolled" : ""}`}
+    >
       {/* LEFT LOGO */}
       <div className="nav-left">
-        <img src="/images/ENTTransparentLogo.png" alt="ENT Logo" className="logo-img" />
+        <img src="/logo_new.svg" alt="ENT Logo" className="logo-img" />
       </div>
 
       {/* HAMBURGER */}
@@ -47,29 +70,16 @@ export default function Navbar() {
           </NavLink>
         </li>
 
-        {/* ABOUT DROPDOWN */}
-        <li className="nav-dropdown">
-          <NavLink to="/about" className="nav-link-btn" onClick={closeMenu}>
+        <li>
+          <NavLink to="/about" onClick={closeMenu}>
             ABOUT
           </NavLink>
+        </li>
 
-          <ul className="dropdown-menu">
-            <li>
-              <NavLink to="/Values" onClick={closeMenu}>
-                VALUES
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/studentVentures" onClick={closeMenu}>
-                STUDENT VENTURES
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/SBC" onClick={closeMenu}>
-                SBC
-              </NavLink>
-            </li>
-          </ul>
+        <li>
+          <NavLink to="/studentVentures" onClick={closeMenu}>
+            VENTURES
+          </NavLink>
         </li>
 
         <li>
