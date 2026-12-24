@@ -62,5 +62,6 @@ ent-portal/
 ## More
 
 - [server/README.md](server/README.md): security, roles, API, data and operations.
+- [docs/pages.md](docs/pages.md): how each page behaves.
 - [CONTRIBUTING.md](CONTRIBUTING.md): roles, approvals and how a change ships.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability.

@@ -8,6 +8,10 @@ lived.
 
 ## [Unreleased]
 
+### Added
+
+- `docs/pages.md`: how each page behaves, moved from ent-website's README.
+
 ### Changed
 
 - The portal has its own repo and its own address, `portal.entcornell.com`. The pages and the API
