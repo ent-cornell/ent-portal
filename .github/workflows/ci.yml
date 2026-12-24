@@ -67,9 +67,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run build
 
-  # The brothers portal API has its own dependencies and test suite, which needs Postgres:
-  # a throwaway service container, like the local one from portal-api/compose.yaml.
-  portal-api:
+  # The server's tests need Postgres: a throwaway service container, like the local one from
+  # server/compose.yaml.
+  server:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -88,10 +88,6 @@ jobs:
           --health-timeout 3s
           --health-retries 30
 
-    defaults:
-      run:
-        working-directory: portal-api
-
     env:
       # The suite creates and migrates this database itself; the name must end in _test.
       TEST_DATABASE_URL: postgres://ent:ent@127.0.0.1:5432/ent_portal_test
@@ -107,10 +103,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: portal-api/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
       - name: Test
-        run: npm test
+        run: npm run test:server

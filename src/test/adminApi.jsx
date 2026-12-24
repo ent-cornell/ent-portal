@@ -76,7 +76,7 @@ export function openAdmin(section, routes = {}) {
     "GET admin/accounts": { accounts: ACCOUNTS },
     ...routes,
   });
-  window.history.pushState({}, "", `/portal/admin${section ? `?section=${section}` : ""}`);
+  window.history.pushState({}, "", `/admin${section ? `?section=${section}` : ""}`);
   render(<App />);
   return { fetch, user: userEvent.setup() };
 }

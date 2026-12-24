@@ -1,147 +1,23 @@
-/* ===== Footer ===== */
-.site-footer {
+.footer {
+  padding: 2rem;
   background: #6e1010;
   color: #fff;
-  width: 100%;
-  margin-top: 0;
   font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 0.9rem;
+  text-align: center;
 }
 
-.footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+.footer p {
+  margin: 0.4rem 0;
 }
 
-.footer-brand {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.footer-left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.55rem;
-  max-width: 380px;
-}
-
-.footer-registration,
-.footer-equal-education {
-  margin: 0;
-  color: rgb(255 255 255 / 82%);
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-
-.footer-equal-education {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.footer-equal-education:hover {
-  opacity: 0.75;
-}
-
-.footer-brand .footer-logo {
-  width: 132px;
-  height: 50px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-}
-
-.footer-nav {
-  display: flex;
-  gap: 2.5rem;
+.footer a {
+  color: inherit;
 }
 
 .footer-links {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.45rem;
-}
-
-.footer-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.9rem;
-}
-
-.footer-links a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.footer-links a:hover,
-.footer-socials a:hover {
-  opacity: 0.75;
-}
-
-.footer-socials {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.footer-socials a {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  color: #fff;
-  font-size: 1rem;
-  text-decoration: none;
-}
-
-.footer-bottom {
-  border-top: 1px solid rgb(255 255 255 / 25%);
-  text-align: center;
-  padding: 0.9rem 1.5rem;
-  color: rgb(255 255 255 / 75%);
-  font-size: 0.82rem;
-}
-
-.footer-bottom p {
-  margin: 0;
-}
-
-@media (max-width: 900px) {
-  .footer-inner {
-    align-items: flex-start;
-    gap: 1.25rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .footer-inner {
-    flex-direction: column;
-  }
-
-  .footer-right {
-    align-items: flex-start;
-  }
-
-  /* each link fills its row, so the whole row takes a tap */
-  .footer-links {
-    align-items: flex-start;
-    gap: 0;
-  }
-
-  .footer-links a {
-    padding: 10px 0;
-  }
-
-  .footer-socials a {
-    width: 44px;
-    height: 44px;
-  }
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.6rem;
 }

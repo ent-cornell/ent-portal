@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "crons": [{ "path": "/api/portal/cron/backup", "schedule": "0 8 * * *" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "strict-origin" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/api/portal/:path*", "destination": "/api/router?__route=:path*" },
+    { "source": "/api/portal/", "destination": "/api/router?__route=" },
+    {
+      "source": "/:folder(images|studentbusinesses|ventures|headshots|headshots-[a-z]+[0-9]{4})/:file(.+\\..+)",
+      "destination": "https://www.entcornell.com/:folder/:file"
+    },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

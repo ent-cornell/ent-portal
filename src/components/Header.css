@@ -1,0 +1,40 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #6e1010;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.header a:hover {
+  text-decoration: underline;
+}
+
+.header img {
+  display: block;
+  height: 48px;
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 0.5rem 1rem;
+  }
+
+  .header img {
+    height: 40px;
+  }
+}

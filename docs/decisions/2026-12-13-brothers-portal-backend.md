@@ -1,5 +1,8 @@
 # Brothers portal backend: Postgres, Vercel Functions and Google sign-in
 
+> The hosting changed on December 24, 2026: see
+> [the portal's own repo and address](2026-12-24-own-repo-and-address.md). Paths below are the old ones.
+
 ## Context
 
 The chapter wants a private brothers portal: a directory of members and alumni, their

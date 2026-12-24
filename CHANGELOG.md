@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to the portal are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+What happened before December 24, 2026 is in the changelog of
+[ent-website](https://github.com/ent-cornell/ent-website/blob/main/CHANGELOG.md), where the portal
+lived.
+
+## [Unreleased]
+
+### Changed
+
+- The portal has its own repo and its own address, `portal.entcornell.com`. The pages and the API
+  are one app: pages moved from `/portal/...` to `/...`, and the API stays at `/api/portal/...`.
+- A header with the logo and a link to entcornell.com, and a short footer, replace the site's.
+
+### Removed
+
+- `npm run db:brothers-page`, a one-time import that already ran.
+
+### Security
+
+- `@vercel/blob` 3, which drops a `zod` version with a high-severity advisory.

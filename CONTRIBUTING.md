@@ -1,25 +1,22 @@
 # Contributing
 
-Thanks for helping keep the ENT website up to date. Most changes are content updates
-(members, events, ventures); the [README](README.md#-update-the-content) says which file to
-edit for each.
+Thanks for helping with the ENT portal. [README.md](README.md) says what it is and how to run it.
 
 ## Roles
 
 This repo belongs to the chapter, not to whoever maintains it. Roles follow the position, so
 they pass on when the position does.
 
-| Role            | Who                                                                                                                                   | Can do                                                                        |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Owner           | The chapter, through the `ent-cornell` GitHub organization. Its owners are the VP of Tech and `entcornell`, the chapter's own account | Give and remove access, change the settings, hand the repo over               |
-| Maintainer      | VP of Tech: `@wagnersebastiandc`                                                                                                      | Decide the rules, the code and the priorities; approve and merge every change |
-| Tech team       | `@Umang3211`                                                                                                                          | Write code and comment on pull requests                                       |
-| Content editors | Everyone else with write access                                                                                                       | Propose content updates, and code changes too, through pull requests          |
+| Role       | Who                                                                                                                                   | Can do                                                                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Owner      | The chapter, through the `ent-cornell` GitHub organization. Its owners are the VP of Tech and `entcornell`, the chapter's own account | Give and remove access, change the settings, hand the repo over               |
+| Maintainer | VP of Tech: `@wagnersebastiandc`                                                                                                      | Decide the rules, the code and the priorities; approve and merge every change |
+| Tech team  | `@Umang3211`                                                                                                                          | Write code and comment on pull requests                                       |
 
 ### Who approves
 
-**The VP of Tech approves every change, and nobody else does.** That covers content, code, the
-portal and these rules, whoever wrote the change.
+**The VP of Tech approves every change, and nobody else does.** That covers the code,
+the database and these rules, whoever wrote the change.
 
 - Open a pull request, get CI green and wait for the VP of Tech's approval. The VP of Tech
   merges it.
@@ -35,7 +32,7 @@ portal and these rules, whoever wrote the change.
 
 An organization owner sets this in Settings → Rules → Rulesets, for the default branch: require
 a pull request with one approval and review from Code Owners, dismiss approvals when new commits
-are pushed, require the `verify` and `portal-api` checks, allow squash merges only, and block
+are pushed, require the `verify` and `server` checks, allow squash merges only, and block
 force pushes and deletions. The repository admin role can bypass it for pull requests only, so
 the VP of Tech can merge their own.
 
@@ -47,7 +44,7 @@ At the start of each semester, and whenever a position changes hands, the VP of 
 2. Updates the names in this file and in `.github/CODEOWNERS`, and the organization's owners.
    It always has two: the VP of Tech and `entcornell`.
 3. Hands over the hosted pieces of the portal
-   ([Keeping it running](portal-api/README.md#keeping-it-running)).
+   ([Keeping it running](server/README.md#keeping-it-running)).
 
 A VP of Tech names the next one and does this with them before leaving. The chapter's
 exec board keeps the `entcornell` login and its recovery codes.
@@ -73,14 +70,12 @@ npm run dev             # http://localhost:3000
 ## Workflow
 
 1. Branch from `main`: `git switch -c <type>/<short-kebab-desc>`
-   (e.g. `feat/fall-2026-members`).
+   (e.g. `feat/directory-filter`).
 2. Commit with [Conventional Commits](https://www.conventionalcommits.org/):
-   `<type>(<scope>): <summary>`, e.g. `feat(brothers): add Nu class members`.
-3. Before pushing: `npm run check && npm run build`. For a content-only change (the data
-   files in the table under the README's [Update the content](README.md#-update-the-content),
-   `public/`, `docs/` or Markdown), `npm run check:content` is enough: it runs only the tests
-   for the files you changed, and CI runs everything on the PR. Never weaken a lint or test
-   rule to make it pass; fix the code. Never bypass the commit guard with `--no-verify`.
+   `<type>(<scope>): <summary>`, e.g. `feat(directory): filter by city`.
+3. Before pushing: `npm run check && npm run build`, and `npm run test:server` when `server/`
+   changed. Never weaken a lint or test rule to make it pass; fix the code. Never bypass the
+   commit guard with `--no-verify`.
 4. `git push -u origin HEAD` and open a pull request. Fill in the PR template, pasting the
    real check output under **Proof**.
 5. CI must be green. Open the **Vercel preview** linked on the PR and check the pages you
@@ -90,7 +85,7 @@ npm run dev             # http://localhost:3000
 
 ## `main` is production
 
-- Every merge to `main` deploys to [www.entcornell.com](https://www.entcornell.com). A merge
+- Every merge to `main` deploys to [portal.entcornell.com](https://portal.entcornell.com). A merge
   is a release; a draft PR is never merged.
 - To undo a bad merge, open a new PR that fixes or reverts it. Don't use GitHub's Revert
   button (bringing the work back later needs a revert of the revert).
@@ -98,8 +93,8 @@ npm run dev             # http://localhost:3000
 ## Standards
 
 - English everywhere in the repo.
-- Compress images before adding them (see [README, Images](README.md#-images)).
-- Update the README and CHANGELOG (`[Unreleased]`) in the same PR as the change. A test
-  fails if the README misses a route, content file or npm script. After a visual change,
-  run `npm run readme:assets` to refresh the README's banner and screenshots.
+- Update the README and CHANGELOG (`[Unreleased]`) in the same PR as the change.
+- No member data in the repo, which is public: made-up names in tests, exports outside it.
+- A migration runs by hand before the code that needs it is merged
+  ([Deploy](server/README.md#deploy)).
 - Bug fixes include a test that would have caught the bug.

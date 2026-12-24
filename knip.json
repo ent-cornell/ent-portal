@@ -1,11 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "workspaces": {
-    ".": {
-      "entry": ["scripts/*.mjs"]
-    },
-    "portal-api": {
-      "entry": ["api/*.js", "scripts/*.mjs", "lib/schema.js"]
-    }
+  "entry": ["api/*.js", "server/scripts/*.mjs", "scripts/*.mjs"],
+  "vitest": {
+    "config": ["vite.config.js", "server/vitest.config.js"]
   }
 }

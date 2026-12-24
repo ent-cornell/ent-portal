@@ -99,7 +99,7 @@ export const canClearFilters = (filters, sorts = SORTS) =>
   filterCount(filters) > 0 || filters.sort !== sorts[0].id;
 
 /** Whether a venture passes the filters, and its `text` holds every word of the search. */
-export function matchesFilters(venture, filters, text) {
+function matchesFilters(venture, filters, text) {
   if (filters.sectors.length) {
     const sectors = sectorsOf(venture);
     if (!filters.sectors.some((sector) => sectors.includes(sector))) return false;

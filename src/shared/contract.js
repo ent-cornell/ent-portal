@@ -1,17 +1,13 @@
-// What the site needs from the portal's data contract. This is the only file outside the portal
-// that reads portal-api/: when the portal moves to its own repo, these values stay here.
-import { SCHEMA } from "../../portal-api/lib/schema.js";
+// What the shared cards and filters need from the data contract. ent-website has its own copy of
+// src/shared/, this file included.
+import { SCHEMA } from "../../server/lib/schema.js";
 
 export {
   GREEK_LETTERS,
-  ID_PREFIX,
   PROGRAM_SUGGESTIONS,
   VENTURE_SECTORS,
   VENTURE_STATUSES,
-  classIndex,
-  isSitePhoto,
-  ventureNameKey,
-} from "../../portal-api/lib/schema.js";
+} from "../../server/lib/schema.js";
 
 // Up to this many sectors per venture, most important first.
 export const MAX_SECTORS = SCHEMA.ventures.fields.sectors.maxItems;
