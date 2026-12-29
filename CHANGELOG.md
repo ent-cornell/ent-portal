@@ -14,6 +14,9 @@ lived.
 
 ### Changed
 
+- Any approver (the exec board and the Director of Tech, listed in `.github/CODEOWNERS`) can
+  approve and merge a change, not only the VP of Tech. `CONTRIBUTING.md` says how to add an exec
+  member once they have a GitHub account.
 - The portal has its own repo and its own address, `portal.entcornell.com`. The pages and the API
   are one app: pages moved from `/portal/...` to `/...`, and the API stays at `/api/portal/...`.
 - A header with the logo and a link to entcornell.com, and a short footer, replace the site's.

@@ -14,8 +14,8 @@ where the repo says nothing.
 ## Hard rules
 
 1. English everywhere in the repo. We talk in Spanish.
-2. `main` is production. Never push to it: branch → PR → squash. The VP of Tech approves every
-   change: merge only when they ask for that merge.
+2. `main` is production. Never push to it: branch → PR → squash. Every change needs one
+   approver's approval (`CONTRIBUTING.md`): merge only when that approver asks for the merge.
 3. The repo is public and the data is not. Never commit, print or paste member data, exports or
    secrets. Tests use made-up names.
 4. `npm run check && npm run build` pass before any PR, and `npm run test:server` when `server/`

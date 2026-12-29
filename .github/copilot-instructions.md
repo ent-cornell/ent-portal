@@ -7,5 +7,5 @@ change:
 - Add a line to `CHANGELOG.md` under `[Unreleased]`, and update the README that describes what
   you changed.
 - Never put real member data in the repo: it is public.
-- Never push to `main`. Branch and open a pull request, then stop. The VP of Tech approves and
-  merges it.
+- Never push to `main`. Branch and open a pull request, then stop. An approver (see
+  `CONTRIBUTING.md`) approves and merges it.
